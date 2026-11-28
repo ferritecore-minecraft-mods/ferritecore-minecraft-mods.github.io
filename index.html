@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FerriteCore Minecraft Mod Download | Reduce RAM Usage & Stop GC Stutter</title>
+
+<meta name="description" content="Download FerriteCore for Minecraft. Open-source memory optimization mod that cuts RAM usage by 30-50% in modpacks. Reduces GC pauses, faster startup. Fabric, Forge, NeoForge.">
+
+<meta name="keywords" content="FerriteCore, FerriteCore Minecraft, FerriteCore Mod, Minecraft RAM Optimization, Reduce Minecraft Memory, GC Stutter Fix, FerriteCore Download">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="FerriteCore Minecraft Mod">
+<meta name="theme-color" content="#0a0a1a">
+
+<link rel="canonical" href="https://ferritecore-minecraft-mods.github.io/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="FerriteCore Minecraft Mod Download">
+<meta property="og:description" content="Cut Minecraft RAM usage by 30-50% with FerriteCore. Reduces GC stutter and speeds up modpack loading.">
+<meta property="og:url" content="https://ferritecore-minecraft-mods.github.io/">
+<meta property="og:image" content="https://ferritecore-minecraft-mods.github.io/preview.jpg">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FerriteCore Minecraft Mod Download">
+<meta name="twitter:description" content="Memory optimization mod for Minecraft. Fabric, Forge, and NeoForge support.">
+<meta name="twitter:image" content="https://ferritecore-minecraft-mods.github.io/preview.jpg">
+
+<!-- Schema -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"FerriteCore",
+  "applicationCategory":"GameApplication",
+  "operatingSystem":"Windows 10, Windows 11",
+  "description":"FerriteCore is a memory optimization coremod for Minecraft that reduces RAM usage by deduplicating blockstate data, model instances, and vertex arrays.",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  },
+  "url":"https://ferritecore-minecraft-mods.github.io/"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:#0a0a1a;
+  color:#ffffff;
+  overflow-x:hidden;
+  line-height:1.8;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,#64748b35,transparent 70%);
+  top:-250px;
+  left:-250px;
+  z-index:-1;
+}
+
+body::after{
+  content:'';
+  position:fixed;
+  width:700px;
+  height:700px;
+  background:radial-gradient(circle,#94a3b835,transparent 70%);
+  bottom:-250px;
+  right:-250px;
+  z-index:-1;
+}
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:999;
+  backdrop-filter:blur(18px);
+  background:rgba(10,10,26,.8);
+  border-bottom:1px solid rgba(148,163,184,.15);
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 0;
+}
+
+.logo{
+  font-size:1.8rem;
+  font-weight:900;
+  background:linear-gradient(to right,#cbd5e1,#94a3b8);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#e2e8f0;
+  font-weight:500;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color:#ffffff;
+}
+
+.download-btn{
+  background:linear-gradient(135deg,#475569,#64748b);
+  padding:14px 24px;
+  border-radius:14px;
+  color:#fff !important;
+  font-weight:700;
+  box-shadow:0 10px 30px rgba(71,85,105,.35);
+}
+
+.hero{
+  min-height:95vh;
+  display:flex;
+  align-items:center;
+  text-align:center;
+  padding:100px 0;
+}
+
+.hero h1{
+  font-size:4.8rem;
+  line-height:1.05;
+  margin-bottom:25px;
+  font-weight:900;
+}
+
+.gradient{
+  background:linear-gradient(to right,#cbd5e1,#94a3b8);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  max-width:950px;
+  margin:auto;
+  color:#cbd5e1;
+  font-size:1.15rem;
+}
+
+.hero-buttons{
+  margin-top:40px;
+  display:flex;
+  gap:18px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.btn{
+  padding:18px 32px;
+  border-radius:18px;
+  text-decoration:none;
+  font-weight:800;
+  transition:.3s;
+}
+
+.primary{
+  background:linear-gradient(135deg,#475569,#64748b);
+  color:#fff;
+  box-shadow:0 20px 40px rgba(71,85,105,.35);
+}
+
+.secondary{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+  color:#fff;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+}
+
+.stats{
+  margin-top:70px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.stat-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(148,163,184,.15);
+  border-radius:24px;
+  padding:35px;
+  backdrop-filter:blur(12px);
+  transition:.3s;
+}
+
+.stat-card:hover{
+  transform:translateY(-5px);
+  border-color:#94a3b8;
+}
+
+.stat-card h3{
+  font-size:2rem;
+  margin-bottom:10px;
+  background:linear-gradient(to right,#cbd5e1,#94a3b8);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.stat-card p{
+  color:#94a3b8;
+  font-size:0.9rem;
+}
+
+section{
+  padding:100px 0;
+}
+
+.section-title{
+  text-align:center;
+  font-size:2.8rem;
+  margin-bottom:20px;
+  font-weight:900;
+}
+
+.section-sub{
+  text-align:center;
+  color:#cbd5e1;
+  max-width:900px;
+  margin:auto auto 60px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}
+
+.feature{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(148,163,184,.15);
+  border-radius:24px;
+  padding:35px;
+  transition:.3s;
+}
+
+.feature:hover{
+  transform:translateY(-5px);
+  border-color:#cbd5e1;
+}
+
+.feature h3{
+  margin-bottom:18px;
+  font-size:1.35rem;
+  color:#e2e8f0;
+}
+
+.feature p{
+  color:#cbd5e1;
+}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:24px;
+}
+
+.step{
+  position:relative;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(148,163,184,.15);
+  border-radius:24px;
+  padding:35px;
+}
+
+.step span{
+  position:absolute;
+  top:15px;
+  right:20px;
+  font-size:3rem;
+  font-weight:900;
+  color:rgba(148,163,184,.15);
+}
+
+.step h3{
+  margin-bottom:12px;
+  font-size:1.1rem;
+  color:#e2e8f0;
+}
+
+.step p{
+  color:#cbd5e1;
+  font-size:0.95rem;
+}
+
+.faq{
+  max-width:900px;
+  margin:auto;
+}
+
+.faq-item{
+  margin-bottom:18px;
+  border-radius:18px;
+  overflow:hidden;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(148,163,184,.15);
+}
+
+.faq-question{
+  padding:24px;
+  cursor:pointer;
+  font-weight:700;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#e2e8f0;
+}
+
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:.4s;
+  padding:0 24px;
+  color:#cbd5e1;
+}
+
+.faq-item.active .faq-answer{
+  max-height:300px;
+  padding:0 24px 24px;
+}
+
+footer{
+  padding:50px 0;
+  border-top:1px solid rgba(148,163,184,.15);
+  text-align:center;
+  color:#64748b;
+}
+
+.sticky-download{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  z-index:999;
+}
+
+.sticky-download a{
+  text-decoration:none;
+  color:#fff;
+  font-weight:800;
+  padding:18px 28px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#475569,#64748b);
+  display:inline-block;
+  box-shadow:0 15px 40px rgba(71,85,105,.35);
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+@media(max-width:768px){
+
+  .hero h1{
+    font-size:3rem;
+  }
+
+  .nav-links{
+    display:none;
+  }
+
+  .section-title{
+    font-size:2rem;
+  }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<div class="container">
+
+<nav>
+
+<div class="logo">
+FerriteCore
+</div>
+
+<div class="nav-links">
+
+<a href="#features">Features</a>
+<a href="#install">Install</a>
+<a href="#faq">FAQ</a>
+
+<a href="https://a777.lt/rMxywz" class="download-btn">
+Download
+</a>
+
+</div>
+
+</nav>
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="container">
+
+<h1>
+Download <span class="gradient">FerriteCore</span><br>
+For Minecraft
+</h1>
+
+<p>
+FerriteCore is a free and open-source memory optimization coremod for Minecraft that attacks the game's memory bloat at its roots. It deduplicates blockstate property maps, caches model predicates, and reuses vertex data arrays that vanilla Minecraft allocates by the million. In large modpacks, this routinely cuts RAM usage by 30 to 50 percent, reducing garbage-collection stutter and allowing packs to run comfortably on less memory.
+</p>
+
+<div class="hero-buttons">
+
+<a href="https://a777.lt/rMxywz" class="btn primary">
+Download FerriteCore
+</a>
+
+<a href="#features" class="btn secondary">
+Explore Features
+</a>
+
+</div>
+
+<div class="stats">
+
+<div class="stat-card">
+<h3>30-50%</h3>
+<p>RAM Reduction in Modpacks</p>
+</div>
+
+<div class="stat-card">
+<h3>Both Sides</h3>
+<p>Client & Server Support</p>
+</div>
+
+<div class="stat-card">
+<h3>Fabric</h3>
+<p>Forge & NeoForge Support</p>
+</div>
+
+<div class="stat-card">
+<h3>Free</h3>
+<p>Open Source & MIT Licensed</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="features">
+
+<div class="container">
+
+<h2 class="section-title">
+FerriteCore Features
+</h2>
+
+<p class="section-sub">
+FerriteCore does not add blocks, items, or gameplay mechanics. It is a pure optimization mod that changes how Minecraft stores data internally, reducing memory pressure without affecting how the game plays.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>BlockState Neighbor Optimization</h3>
+
+<p>
+Vanilla Minecraft allocates memory for every possible neighbor state combination, scaling with the number of states multiplied by property values. FerriteCore replaces this with a FastMap implementation that scales linearly with the number of states, saving roughly 600 MB in large packs.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Property Storage Deduplication</h3>
+
+<p>
+Each blockstate stores an immutable map of properties and values. FerriteCore replaces the standard immutable map with a custom implementation, removing overhead and saving approximately 170 MB.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Multipart Model Caching</h3>
+
+<p>
+Multipart models (used by blocks like pipes and fences) use predicates to determine which parts to render. FerriteCore caches these predicates and deduplicates model instances, saving 300-400 MB on the client side.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Blockstate Cache Deduplication</h3>
+
+<p>
+Blocks that share the same collision or render shapes get separate cached instances in vanilla. FerriteCore deduplicates these by reusing canonical shape instances, saving around 200 MB.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Quad Vertex Data Deduplication</h3>
+
+<p>
+Baked quads store vertex data as int arrays. FerriteCore reuses the same array instance for quads with identical data, saving approximately 150 MB. This optimization applies only to SimpleBakedModels for safety.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>ThreadingDetector Optimization</h3>
+
+<p>
+In Minecraft 1.18+, PalettedContainer uses a ThreadingDetector per chunk section. FerriteCore can replace this with a single byte field, saving 10-15 MB per player. This optimization is disabled by default due to rare race conditions.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+What Is FerriteCore?
+</h2>
+
+<p class="section-sub">
+FerriteCore is a coremod, meaning it modifies Minecraft's internal classes at load time rather than adding new content. It was created by malte0811, the developer behind Immersive Engineering, and has become a standard inclusion in performance-focused modpacks since 2021.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Memory-First Optimization</h3>
+
+<p>
+Most performance mods target CPU or GPU. FerriteCore targets RAM. By reducing duplicated data structures, it lowers the heap size Minecraft needs, which in turn reduces garbage-collection pauses and stutter.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Install on Both Sides</h3>
+
+<p>
+Some optimizations are client-side (model caching, quad deduplication), but others are server-side (blockstate storage). The mod recommends installing it on both client and server for maximum benefit.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Zero Configuration</h3>
+
+<p>
+FerriteCore has no config screen and no gameplay settings. Install it and the optimizations apply automatically. The only optional toggle is the ThreadingDetector replacement, which is off by default.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="install">
+
+<div class="container">
+
+<h2 class="section-title">
+How To Install FerriteCore
+</h2>
+
+<p class="section-sub">
+FerriteCore requires a mod loader. It supports Fabric, Forge, NeoForge, and Quilt. Installation is the same as any standard Minecraft mod.
+</p>
+
+<div class="steps">
+
+<div class="step">
+
+<span>1</span>
+
+<h3>Choose Your Loader</h3>
+
+<p>
+FerriteCore is available for Fabric, Forge, NeoForge, and Quilt. Download the version matching your Minecraft version and mod loader. Fabric users should use the separate Fabric CurseForge page.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>2</span>
+
+<h3>Download FerriteCore</h3>
+
+<p>
+Get the mod from Modrinth or CurseForge. The file is small, typically 70-120 KB depending on the version. Verify that the game version matches your setup.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>3</span>
+
+<h3>Place in Mods Folder</h3>
+
+<p>
+Place the FerriteCore .jar file into your Minecraft mods folder. If you run a server, place it in the server's mods folder as well for maximum benefit.
+</p>
+
+</div>
+
+<div class="step">
+
+<span>4</span>
+
+<h3>Launch & Verify</h3>
+
+<p>
+Start Minecraft with your modded profile. FerriteCore works automatically. You can verify it is loaded by checking the mod list in-game or the log file.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Why FerriteCore Is Popular
+</h2>
+
+<p class="section-sub">
+FerriteCore has become a staple in modpacks because it solves a problem that other performance mods often ignore: memory waste from duplicated data structures.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Real RAM Savings</h3>
+
+<p>
+Independent measurements show FerriteCore reducing heap usage from 1,792 MB to 984 MB in the All of Fabric 3 modpack. In large packs, savings of multiple gigabytes are common.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Reduces GC Stutter</h3>
+
+<p>
+Less memory pressure means fewer and shorter garbage-collection pauses. This directly translates to smoother gameplay, especially in modpacks with frequent world loading or large bases.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Universal Compatibility</h3>
+
+<p>
+FerriteCore is compatible with almost every other mod. The only known conflict is Hydrogen on versions where it is officially released (1.16-1.17). On 1.18+, Hydrogen is archived and there is no conflict.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Common FerriteCore Problems
+</h2>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Hydrogen Conflict</h3>
+
+<p>
+On Minecraft 1.16.5 through 1.17.1, FerriteCore and Hydrogen conflict because both optimize the same data structures. Use one or the other on those versions. On 1.18+, Hydrogen is archived and no conflict exists.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>No Visible Effect</h3>
+
+<p>
+FerriteCore does not change FPS directly in most cases. It reduces memory usage, which can improve stutter and allow larger packs to run. If you are not memory-constrained, the effect may be subtle.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>ThreadingDetector Race Conditions</h3>
+
+<p>
+The ThreadingDetector optimization is disabled by default because rare race conditions were observed. Leave it disabled unless you understand the risk and are troubleshooting a specific memory issue.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Is FerriteCore Safe?
+</h2>
+
+<p class="section-sub">
+FerriteCore is open-source, widely used, and developed by a reputable mod author. It does not modify game files on disk and does not affect gameplay mechanics.
+</p>
+
+<div class="grid">
+
+<div class="feature">
+
+<h3>Open Source</h3>
+
+<p>
+FerriteCore's source code is publicly available on GitHub under the MIT License. Anyone can inspect it, and the community actively reviews changes.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>No Gameplay Impact</h3>
+
+<p>
+FerriteCore only changes how data is stored in memory. It does not affect block behavior, mob AI, world generation, or any other gameplay system.
+</p>
+
+</div>
+
+<div class="feature">
+
+<h3>Widely Trusted</h3>
+
+<p>
+With over 227 million downloads on CurseForge and 170 million on Modrinth, FerriteCore is one of the most downloaded performance mods in the Minecraft community.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="faq">
+
+<div class="container">
+
+<h2 class="section-title">
+Frequently Asked Questions
+</h2>
+
+<div class="faq">
+
+<div class="faq-item">
+
+<div class="faq-question">
+Is FerriteCore free?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+Yes. FerriteCore is completely free and open-source under the MIT License. There are no premium versions or paid features.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+Do I need to install it on my server?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+Yes, it is recommended. Some optimizations (blockstate storage, property maps) apply to both client and server. Installing on both sides maximizes the memory savings.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+Does FerriteCore improve FPS?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+Indirectly. FerriteCore reduces RAM usage, which can reduce garbage-collection stutter and improve frame consistency. It does not directly increase average FPS like Sodium or Entity Culling.
+</div>
+
+</div>
+
+<div class="faq-item">
+
+<div class="faq-question">
+Is FerriteCore compatible with Sodium and Iris?
+<span>+</span>
+</div>
+
+<div class="faq-answer">
+Yes. FerriteCore is compatible with Sodium, Iris, Entity Culling, and almost every other performance mod. It targets memory, while those mods target rendering and CPU.
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Disclaimer
+</h2>
+
+<div class="feature" style="max-width:1000px;margin:auto;">
+
+<p>
+FerriteCore is an independent open-source mod developed by malte0811. This website is an informational resource and is not the official FerriteCore project page. For official downloads and documentation, visit the FerriteCore GitHub repository or its Modrinth and CurseForge pages.
+</p>
+
+<br>
+
+<p>
+Minecraft is a trademark of Mojang Studios. Users are responsible for how they use FerriteCore and for ensuring compatibility with their specific Minecraft version, mod loader, and other installed mods.
+</p>
+
+<br>
+
+<p>
+Memory savings vary depending on modpack size, world state, and installed mods. The figures cited are from specific measurements and may not reflect every setup. The information provided on this website is for informational purposes only.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<div class="container">
+
+<p>
+© 2026 FerriteCore Guide. Independent resource. Not affiliated with malte0811 or Mojang.
+</p>
+
+</div>
+
+</footer>
+
+<div class="sticky-download">
+
+<a href="https://a777.lt/rMxywz">
+Download FerriteCore
+</a>
+
+</div>
+
+<script>
+
+const faqItems = document.querySelectorAll('.faq-item');
+
+faqItems.forEach(item => {
+
+item.addEventListener('click', () => {
+
+item.classList.toggle('active');
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
